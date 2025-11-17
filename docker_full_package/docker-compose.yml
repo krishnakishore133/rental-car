@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  webapp1:
+    image: busybox
+    container_name: webapp1
+    command: ["sleep", "3000"]
+    networks:
+      - mynet
+
+  webapp2:
+    image: busybox
+    container_name: webapp2
+    command: ["sleep", "3000"]
+    networks:
+      - mynet
+
+networks:
+  mynet:
+    driver: bridge
